@@ -151,6 +151,266 @@ body {
   font-weight: 700;
 }
 
+.plot-adoption {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.plot-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plot-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.plot-header p {
+  margin: 0;
+  color: color-mix(in srgb, #162423 68%, #1b7f82 32%);
+  line-height: 1.6;
+}
+
+.plot-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-count {
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.plot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  min-height: 120px;
+}
+
+.plot-card {
+  border: 1px solid color-mix(in srgb, #162423 12%, transparent);
+  border-radius: 10px;
+  padding: 18px;
+  background: color-mix(in srgb, #f1f8f6 60%, white 40%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plot-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px color-mix(in srgb, #162423 10%, transparent);
+}
+
+.plot-card.plot-status-available {
+  border-left: 4px solid #2e8b57;
+}
+
+.plot-card.plot-status-locked {
+  border-left: 4px solid #d4a017;
+}
+
+.plot-card.plot-status-adopted {
+  border-left: 4px solid #4a90a4;
+}
+
+.plot-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plot-code {
+  display: block;
+  font-size: 12px;
+  color: color-mix(in srgb, #162423 55%, #1b7f82 45%);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.plot-name {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.plot-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.plot-meta div {
+  background: color-mix(in srgb, #1b7f82 8%, transparent);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.plot-meta dt {
+  font-size: 11px;
+  color: color-mix(in srgb, #162423 55%, transparent);
+  margin: 0 0 4px;
+}
+
+.plot-meta dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.plot-location {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, #162423 60%, transparent);
+  line-height: 1.5;
+}
+
+.plot-card-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.apply-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, #1b7f82 8%, transparent);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.apply-summary .plot-code {
+  display: inline;
+}
+
+.apply-area {
+  margin-left: auto;
+  font-weight: 700;
+  color: #1b7f82;
+}
+
+.apply-form {
+  margin-top: 4px;
+}
+
+.apply-no-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 32px;
+  background: color-mix(in srgb, #1b7f82 8%, transparent);
+  border-radius: 8px;
+}
+
+.apply-no-label {
+  font-size: 12px;
+  color: color-mix(in srgb, #162423 55%, transparent);
+}
+
+.apply-no-value {
+  font-size: 22px;
+  color: #1b7f82;
+  letter-spacing: 1px;
+  font-family: "SF Mono", "Menlo", monospace;
+}
+
+.main-tabs {
+  margin-top: -8px;
+}
+
+.tracker-panel h3,
+.admin-review h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.tracker-desc,
+.review-desc {
+  margin: 0 0 16px;
+  color: color-mix(in srgb, #162423 60%, #1b7f82 40%);
+  font-size: 14px;
+}
+
+.tracker-form {
+  margin-bottom: 16px;
+}
+
+.tracker-loading {
+  min-height: 80px;
+}
+
+.tracker-result {
+  margin-top: 8px;
+}
+
+.review-history {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, #162423 10%, transparent);
+}
+
+.review-history h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.review-comment {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: color-mix(in srgb, #162423 65%, transparent);
+}
+
+.review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.review-filters {
+  margin-bottom: 14px;
+}
+
+.review-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.reviewed-by {
+  font-size: 13px;
+  color: color-mix(in srgb, #162423 50%, transparent);
+}
+
+.review-summary {
+  margin-bottom: 16px;
+}
+
+.review-form {
+  margin-top: 4px;
+}
+
+.plot-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: color-mix(in srgb, #162423 55%, #1b7f82 45%);
+  margin-right: 6px;
+}
+
 @media (max-width: 860px) {
   .topbar {
     align-items: flex-start;
@@ -163,6 +423,14 @@ body {
   }
 
   .plain-row {
+    grid-template-columns: 1fr;
+  }
+
+  .plot-header {
+    flex-direction: column;
+  }
+
+  .plot-meta {
     grid-template-columns: 1fr;
   }
 }

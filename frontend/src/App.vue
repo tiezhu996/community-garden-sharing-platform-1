@@ -8,9 +8,13 @@ import type { OverviewResponse } from "./types";
 import FeatureStrip from "./components/FeatureStrip.vue";
 import MetricGrid from "./components/MetricGrid.vue";
 import OperationsTable from "./components/OperationsTable.vue";
+import PlotAdoption from "./components/PlotAdoption.vue";
+import ApplicationTracker from "./components/ApplicationTracker.vue";
+import AdminReview from "./components/AdminReview.vue";
 
 const overview = ref<OverviewResponse>(createFallbackOverview());
 const notice = ref(REQUEST_MESSAGES.overviewFallback);
+const activeTab = ref("plots");
 
 function goHealth() {
   window.location.href = REQUEST_MESSAGES.healthPath;
@@ -45,6 +49,19 @@ onMounted(async () => {
         <MetricGrid :items="overview.kpis" />
       </div>
       <FeatureStrip :items="overview.features" />
+      <section class="work-panel">
+        <el-tabs v-model="activeTab" class="main-tabs">
+          <el-tab-pane label="地块认养" name="plots">
+            <PlotAdoption />
+          </el-tab-pane>
+          <el-tab-pane label="申请进度查询" name="tracker">
+            <ApplicationTracker />
+          </el-tab-pane>
+          <el-tab-pane label="审核管理" name="admin">
+            <AdminReview />
+          </el-tab-pane>
+        </el-tabs>
+      </section>
       <section class="work-panel">
         <h2>运营任务流</h2>
         <OperationsTable :records="overview.records" />

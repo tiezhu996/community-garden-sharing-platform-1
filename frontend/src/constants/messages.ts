@@ -1,4 +1,17 @@
 export const REQUEST_MESSAGES = {
   overviewFallback: "已加载本地运营样例，后端联通后会自动展示实时数据。",
   healthPath: "/api/health",
+  plotsLoadError: "地块列表加载失败，请稍后重试。",
+  applySuccess: "申请已提交，等待管理员审核。",
+  applyDuplicate: "您已对该地块提交过申请，请勿重复提交。",
+  applyNotAvailable: "该地块当前不可申请。",
+  applyFailed: "申请提交失败，请稍后重试。",
+  nameRequired: "请输入申请人姓名",
+  phoneRequired: "请输入联系电话",
+  progressNotFound: "未找到对应申请，请核对申请编号和联系电话。",
+  progressLoadError: "查询失败，请稍后重试。",
+  reviewSuccess: "审核操作成功。",
+  reviewFailed: "审核操作失败，请稍后重试。",
+  reviewerRequired: "请输入审核人姓名",
+  commentPlaceholder: "请输入审核意见（选填）",
 };
