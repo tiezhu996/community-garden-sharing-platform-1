@@ -7,8 +7,10 @@ dist/
 .vscode/
 frontend/dist/
 backend/__pycache__/
+.venv/
 backend/.venv/
 backend/**/*.pyc
+*.db
 coverage/
 .pytest_cache/
 *.class
