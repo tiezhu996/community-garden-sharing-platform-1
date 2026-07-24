@@ -151,6 +151,218 @@ body {
   font-weight: 700;
 }
 
+.plot-section {
+  margin: 26px 0;
+  border: 1px solid color-mix(in srgb, #162423 13%, transparent);
+  background: color-mix(in srgb, #f1f8f6 86%, white 14%);
+  border-radius: 8px;
+  padding: clamp(18px, 3vw, 32px);
+  box-shadow: 0 18px 50px color-mix(in srgb, #162423 10%, transparent);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 28px);
+}
+
+.stats-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, #162423 8%, transparent);
+  color: #162423;
+}
+
+.stat-available {
+  background: color-mix(in srgb, #67c23a 18%, transparent);
+  color: #529b2e;
+}
+
+.stat-locked {
+  background: color-mix(in srgb, #e6a23c 18%, transparent);
+  color: #b88230;
+}
+
+.stat-adopted {
+  background: color-mix(in srgb, #1b7f82 18%, transparent);
+  color: #1b7f82;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  border: 1px solid color-mix(in srgb, #162423 18%, transparent);
+  background: white;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #162423;
+}
+
+.filter-btn:hover {
+  border-color: #1b7f82;
+  color: #1b7f82;
+}
+
+.filter-btn.active {
+  background: #1b7f82;
+  border-color: #1b7f82;
+  color: white;
+}
+
+.plot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  min-height: 120px;
+}
+
+.plot-card {
+  border: 1px solid color-mix(in srgb, #162423 12%, transparent);
+  border-radius: 8px;
+  padding: 18px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plot-card:hover {
+  border-color: #1b7f82;
+  box-shadow: 0 6px 20px color-mix(in srgb, #1b7f82 15%, transparent);
+  transform: translateY(-2px);
+}
+
+.plot-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.plot-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: color-mix(in srgb, #162423 50%, #1b7f82 50%);
+  letter-spacing: 0.5px;
+}
+
+.plot-name {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.plot-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.meta-label {
+  color: color-mix(in srgb, #162423 55%, transparent);
+}
+
+.meta-value {
+  font-weight: 600;
+}
+
+.plot-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: color-mix(in srgb, #162423 45%, transparent);
+  font-size: 15px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.plot-code-large {
+  font-size: 13px;
+  font-weight: 700;
+  color: color-mix(in srgb, #162423 50%, #1b7f82 50%);
+}
+
+.detail-name {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item label {
+  font-size: 12px;
+  color: color-mix(in srgb, #162423 55%, transparent);
+  font-weight: 600;
+}
+
+.detail-item strong {
+  font-size: 16px;
+}
+
+.detail-desc {
+  line-height: 1.7;
+  color: color-mix(in srgb, #162423 72%, #1b7f82 28%);
+  padding: 14px;
+  background: color-mix(in srgb, #1b7f82 6%, transparent);
+  border-radius: 6px;
+  margin: 0;
+}
+
 @media (max-width: 860px) {
   .topbar {
     align-items: flex-start;
@@ -163,6 +375,19 @@ body {
   }
 
   .plain-row {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plot-grid {
     grid-template-columns: 1fr;
   }
 }
