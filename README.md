@@ -16,6 +16,27 @@ docker compose up -d
 - 前端：http://localhost:28516
 - 后端健康检查：http://localhost:29516/health
 - API 示例：http://localhost:28516/api/overview
+- 地块列表：http://localhost:28516/api/plots
+
+## 地块认养闭环
+
+首页「地块认养」已从静态展示升级为可用闭环，居民可按状态筛选地块、查看详情并在线提交认养申请：
+
+- 地块状态前后端统一为 `available`（空闲）/ `locked`（已锁定）/ `adopted`（已认养）。
+- 地块面积统一使用平方米（字段 `areaSqm`，`areaUnit` 固定为 `m2`）。
+- 状态流转：居民提交申请后地块由 `available` 进入 `locked`（锁定态），不直接变为已认养。
+- 关键校验：地块必须存在且为空闲（`available`）状态才能认养；同一居民不能对同一地块重复申请（数据库唯一约束兜底）。
+- 并发安全：不同居民并发申请同一地块时，通过带条件的原子 `UPDATE`（`WHERE status='available'`）抢占，仅一个申请生效，其余返回 409。
+
+相关接口（`/api` 前缀与去掉前缀两条路径均可用，兼容 nginx / vite 代理链路）：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/plots?status=available\|locked\|adopted` | 地块列表，支持按状态筛选；无 `status` 返回全部 |
+| GET | `/api/plots/{id}` | 单个地块详情 |
+| POST | `/api/plots/{id}/adopt` | 提交认养申请，body：`{"residentName","contact?","note?"}`；成功后地块进入 `locked` |
+
+原有 `/overview`、`/api/overview` 总览接口保持兼容不变。
 
 ## 项目主要功能
 
@@ -41,6 +62,26 @@ npm run dev
 cd backend
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 29516
+```
+
+> 后端未配置 `DATABASE_URL` / `DB_HOST` 时会自动回退到本地 SQLite（`app.db`），方便脱离 PostgreSQL 独立运行与测试。
+
+## 运行测试
+
+后端接口测试（覆盖状态筛选、认养成功、重复申请拦截、非空闲/不存在地块、参数校验、总览兼容）：
+
+```bash
+cd backend
+pip install -r requirements.txt httpx pytest
+pytest tests -v
+```
+
+前端类型检查与构建：
+
+```bash
+cd frontend
+npm install
+npm run build
 ```
 
 ## 技术栈

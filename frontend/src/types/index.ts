@@ -30,3 +30,29 @@ export interface OverviewResponse {
   kpis: KpiItem[];
   records: OperationRecord[];
 }
+
+// 地块状态，前后端保持一致：available / locked / adopted
+export type PlotStatus = "available" | "locked" | "adopted";
+
+export interface Plot {
+  id: number;
+  code: string;
+  name: string;
+  areaSqm: number;
+  areaUnit: string;
+  soilType: string;
+  sunlight: string;
+  status: PlotStatus;
+}
+
+export interface AdoptionRequest {
+  residentName: string;
+  contact?: string;
+  note?: string;
+}
+
+export interface AdoptionResult {
+  adoptionId: number;
+  plot: Plot;
+  message: string;
+}

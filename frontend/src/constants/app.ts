@@ -11,3 +11,23 @@ export const APP_THEME = {
   warm: "#c65f44",
   surface: "#d9ece8",
 };
+
+// 地块状态与展示文案，前后端状态值保持一致：available / locked / adopted
+export const PLOT_STATUS_LABELS: Record<string, string> = {
+  available: "空闲",
+  locked: "已锁定",
+  adopted: "已认养",
+};
+
+export const PLOT_STATUS_TAG_TYPE: Record<string, string> = {
+  available: "success",
+  locked: "warning",
+  adopted: "info",
+};
+
+export const PLOT_STATUS_FILTERS = [
+  { value: "", label: "全部" },
+  { value: "available", label: "空闲" },
+  { value: "locked", label: "已锁定" },
+  { value: "adopted", label: "已认养" },
+];
