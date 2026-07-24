@@ -12,3 +12,5 @@ backend/**/*.pyc
 coverage/
 .pytest_cache/
 *.class
+*.db
+backend/test_plots.db
